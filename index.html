@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Valentine Quiz & Letter 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Dancing Script', cursive;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(160deg, #ff4f81, #ff9a9e, #fbc2eb, #8ec5fc);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 35px;
+      padding: 50px;
+      width: 70%;
+      max-width: 720px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      text-align: center;
+      position: relative;
+      border: 4px dashed #ff6b81;
+      transition: 0.2s all;
+      overflow: hidden;
+    }
+
+    .quiz-container.shake {
+      animation: shake 0.3s;
+      border-color: #ff0000;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-10px); }
+      80% { transform: translateX(10px); }
+      100% { transform: translateX(0); }
+    }
+
+    .question-box {
+      margin: 20px 0;
+      padding: 30px;
+      border-radius: 25px;
+      background: #fff0f6;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-size: 1.6rem;
+      position: relative;
+      min-height: 260px;
+    }
+
+    .options {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 15px;
+      justify-items: center;
+      position: relative;
+    }
+
+    .option-btn {
+      width: 170px;
+      height: 65px;
+      background: #ff6b81;
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .option-btn:hover { transform: scale(1.05); }
+
+    .floating {
+      position: absolute;
+      font-size: 2rem;
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: fall 2s linear forwards;
+      pointer-events: none;
+      top: -50px;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    #noBtn {
+      pointer-events: auto;
+      position: relative;
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    #yesBtn {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating" style="left:10%; animation-duration:7s;">💖</div>
+<div class="floating" style="left:25%; animation-duration:9s;">🌸</div>
+<div class="floating" style="left:40%; animation-duration:8s;">💐</div>
+<div class="floating" style="left:60%; animation-duration:10s;">💮</div>
+<div class="floating" style="left:80%; animation-duration:12s;">🌷</div>
+
+<div class="quiz-container" id="quizContainer">
+
+  <div class="question-box" id="q1">
+    1️⃣ My first ever present to you where it all started.
+    <div class="options" id="options1"></div>
+  </div>
+
+  <div class="question-box" id="q2" style="display:none;">
+    2️⃣ The reason you came to see me everyday.
+    <div class="options" id="options2"></div>
+  </div>
+
+  <div class="question-box" id="q3" style="display:none;">
+    3️⃣ The activity we would always do every time for our date.
+    <div class="options" id="options3"></div>
+  </div>
+
+  <div class="question-box" id="q4" style="display:none;">
+    4️⃣ Will you be my valentine?
+    <div class="options" style="position: relative; height: 120px; display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 15px;">
+      <button class="option-btn" id="yesBtn">Yes 💖</button>
+      <button class="option-btn" id="noBtn">No 😅</button>
+    </div>
+  </div>
+
+  <div class="question-box" id="q5" style="display:none;">
+    5️⃣ 💌 Your final love letter.
+    <div style="font-size:1.2rem; line-height:1.6; padding:10px 20px;">
+      Dear my sunshine,<br><br>
+      Every day with you feels like a gentle blessing I never want to lose.<br><br>
+      I love our quiet moments, our small laughs, and the way you make even ordinary days feel warm and safe.<br><br>
+      Being with you feels like home, and that is my favorite place to be.<br><br>
+      I love you more than words can softly say.<br><br>
+      Your husband,<br>
+      Yang Paling Imut. 💖
+    </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function shuffleArray(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}}
+
+function setupOptions(){
+  const questions=[
+    {id:1,correct:'A drawing of you.',wrong:['A teddy bear','A box of chocolates','A bouquet of flowers']},
+    {id:2,correct:'Mathematic Exam',wrong:['A new recipe','Homework help','A funny video']},
+    {id:3,correct:'Photobooth',wrong:['Movie night','Coffee shop','Mini golf']}
+  ];
+  questions.forEach(q=>{
+    const opts=[q.correct,...q.wrong];
+    shuffleArray(opts);
+    const container=document.getElementById('options'+q.id);
+    opts.forEach(opt=>{
+      const btn=document.createElement('button');
+      btn.className='option-btn';
+      btn.innerText=opt;
+      btn.onclick=()=>checkAnswer(opt===q.correct,q.id+1);
+      container.appendChild(btn);
+    });
+  });
+}
+setupOptions();
+
+function createFlower(){const emojis=['🌸','💐','🌷','💮'];const f=document.createElement('div');f.className='flower';f.innerText=emojis[Math.floor(Math.random()*emojis.length)];f.style.left=Math.random()*window.innerWidth+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),2000);}
+function transitionToNext(id){for(let i=0;i<30;i++)setTimeout(createFlower,i*50);showQuestion(id);}
+function showQuestion(id){document.querySelectorAll('.question-box').forEach(q=>q.style.display='none');const next=document.getElementById('q'+id);if(next)next.style.display='block';}
+function checkAnswer(correct,nextId){if(!correct){const qc=document.getElementById('quizContainer');qc.classList.add('shake');setTimeout(()=>qc.classList.remove('shake'),300);}else{transitionToNext(nextId);}}
+
+const noBtn=document.getElementById('noBtn');
+const yesBtn=document.getElementById('yesBtn');
+let noBtnX=0,noBtnY=0,yesScale=1,noScale=1;
+function clamp(val,min,max){return Math.max(min,Math.min(max,val));}
+
+noBtn.addEventListener('click',()=>{
+  const dx=(Math.random()-0.5)*150;
+  const dy=(Math.random()-0.5)*150;
+  noBtnX=clamp(noBtnX+dx,0,window.innerWidth-noBtn.offsetWidth);
+  noBtnY=clamp(noBtnY+dy,0,window.innerHeight-noBtn.offsetHeight);
+
+  const yesRect=yesBtn.getBoundingClientRect();
+  const noRect=noBtn.getBoundingClientRect();
+  if(!(noRect.right<yesRect.left||noRect.left>yesRect.right||noRect.bottom<yesRect.top||noRect.top>yesRect.bottom)){
+    noBtnX=noBtnX+50; noBtnY=noBtnY+50;
+    noBtnX=clamp(noBtnX,0,window.innerWidth-noBtn.offsetWidth);
+    noBtnY=clamp(noBtnY,0,window.innerHeight-noBtn.offsetHeight);
+  }
+
+  yesScale+=0.06;
+  noScale=Math.max(0.6,noScale-0.05);
+  yesBtn.style.transform=`scale(${yesScale})`;
+  noBtn.style.transform=`scale(${noScale})`;
+  noBtn.style.left=noBtnX+'px';
+  noBtn.style.top=noBtnY+'px';
+});
+
+yesBtn.addEventListener('click',()=>transitionToNext(5));
+
+console.assert(noBtn!==null,'noBtn should exist');
+console.assert(yesBtn!==null,'yesBtn should exist');
+</script>
+
+</body>
+</html>
