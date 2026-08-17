@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for My Baby</title>
+    <style>
+        :root {
+            --bg-color: #ffeef2;
+            --card-bg: #ffffff;
+            --accent-color: #ff7597;
+            --text-color: #5a4b4e;
+            --light-pink: #ffd3dd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Particles */
+        .particle {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Envelope Cover */
+        .envelope {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 117, 151, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border: 2px solid var(--light-pink);
+        }
+
+        .envelope:active {
+            transform: scale(0.98);
+        }
+
+        .heart-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Letter Content */
+        .letter {
+            display: none;
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: left;
+            animation: fadeIn 0.8s ease-in-out forwards;
+            border: 1px solid var(--light-pink);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Interactive Buttons */
+        .btn-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 117, 151, 0.4);
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #e65c80;
+        }
+
+        .response-message {
+            display: none;
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Clickable Envelope Preview -->
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="heart-icon">💌</div>
+        <h2 style="color: var(--accent-color); font-size: 20px;">To My Dearest Baby</h2>
+        <p style="margin-top: 8px; font-size: 13px; opacity: 0.8;">Tap to open this letter</p>
+    </div>
+
+    <!-- Hidden Letter Details -->
+    <div class="letter" id="letter">
+        <h1>Dearest Baby,</h1>
+        
+        <p>I am so sorry for missing your WhatsApp messages earlier. I accidentally fell fast asleep and left you hanging, and I feel terrible about it.</p>
+        
+        <p>I know I haven't been giving you the full attention you deserve lately. You are the sweetest part of my day, and the last thing I ever want to do is make you feel ignored or unappreciated.</p>
+        
+        <p>You deserve absolute <span class="highlight">warmth, effort, and the very best of everything</span>—and I promise to do so much better at showing you just how much you mean to me.</p>
+        
+        <p style="text-align: center; font-weight: bold; margin-top: 20px;">I love you! ❤️</p>
+
+        <div class="btn-container">
+            <button class="btn" onclick="forgiveMe()">Forgive Me? 🥺</button>
+            <div class="response-message" id="response">Yay! Thank you my love! I promise to make it up to you today! 🥰✨</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openLetter() {
+        document.getElementById('envelope').style.display = 'none';
+        document.getElementById('letter').style.display = 'block';
+    }
+
+    function forgiveMe() {
+        document.getElementById('response').style.display = 'block';
+    }
+
+    // Dynamic background particle generator (hearts and flowers)
+    function createParticle() {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const symbols = ['🌸', '🌺', '💖', '💕', '🌷', '✨'];
+        particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.animationDuration = Math.random() * 3 + 4 + 's';
+        particle.style.fontSize = Math.random() * 12 + 16 + 'px';
+        
+        document.body.appendChild(particle);
+        
+        setTimeout(() => {
+            particle.remove();
+        }, 7000);
+    }
+
+    setInterval(createParticle, 400);
+</script>
+
+</body>
+</html>
